@@ -72,101 +72,69 @@ button{cursor:pointer}
 .brand-text strong{display:block;font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.1}
 .brand-text small{display:block;font-size:9.5px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;margin-top:2px;color:var(--gold-light)}
 
-/* ===== LOGIN SCREEN (SPLIT EDITORIAL) ===== */
+/* ===== LOGIN SCREEN (FULL-BLEED EDITORIAL BACKDROP) ===== */
 .login-screen{
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:minmax(0,1.18fr) minmax(380px,.82fr);
-  background:var(--nav);
-}
-.login-hero{
   position:relative;
-  overflow:hidden;
+  min-height:100vh;
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
-  padding:42px 48px;
-  color:#fff;
+  align-items:center;
+  justify-content:center;
+  padding:28px 20px;
   background:#0a1713;
+  overflow:hidden;
 }
 .login-hero-img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center;
-  filter:saturate(1.04) contrast(1.03);
-  transform:scale(1.01);
-  transition:transform 8s ease;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 46%;
+  filter:saturate(1.06) contrast(1.03);
+  transform:scale(1.02);
+  z-index:0;
+  pointer-events:none;
 }
-.login-hero::after{
-  content:"";position:absolute;inset:0;
+.login-screen::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
   background:
-    linear-gradient(96deg,rgba(8,21,17,.90) 0%,rgba(10,25,20,.64) 44%,rgba(10,24,19,.24) 78%,rgba(8,20,16,.46) 100%),
-    linear-gradient(180deg,rgba(8,20,16,.50) 0%,rgba(8,20,16,.12) 45%,rgba(8,20,16,.86) 100%);
-  pointer-events:none;
-}
-.login-hero > *{position:relative;z-index:2}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:6px 12px;border-radius:999px;
-  background:rgba(198,154,69,.16);
-  border:1px solid rgba(223,192,125,.35);
-  color:var(--gold-light);
-  font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
-  width:max-content;margin-bottom:18px;
-  backdrop-filter:blur(8px);
-}
-.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-light);box-shadow:0 0 8px var(--gold-light)}
-.login-hero-copy{max-width:490px;margin:auto 0 28px}
-.login-hero-copy h2{
-  font-size:clamp(30px,3.2vw,44px);
-  line-height:1.1;letter-spacing:-1.2px;font-weight:800;margin:0 0 14px;
-  color:#fff;
-}
-.login-hero-copy h2 em{font-style:normal;color:var(--gold-light)}
-.login-hero-copy p{font-size:14.5px;line-height:1.6;color:rgba(232,240,236,.84);margin:0}
-.hero-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px}
-.hero-feat{
-  padding:13px 14px;border-radius:13px;
-  background:rgba(12,28,23,.58);
-  border:1px solid rgba(255,255,255,.12);
-  backdrop-filter:blur(10px);
-}
-.hero-feat b{display:block;font-size:12px;color:#fff;margin-bottom:2px}
-.hero-feat span{font-size:10.5px;color:rgba(214,226,220,.78);line-height:1.35;display:block}
-
-.login-panel{
-  background:var(--bg);
-  display:grid;
-  place-items:center;
-  padding:32px;
-  position:relative;
-}
-.login-panel::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at top right,rgba(14,98,76,.07),transparent 52%),
-             radial-gradient(circle at bottom left,rgba(198,154,69,.07),transparent 48%);
-  pointer-events:none;
+    radial-gradient(circle at 50% 48%,rgba(8,22,17,.28) 0%,rgba(7,18,14,.62) 62%,rgba(5,13,10,.82) 100%),
+    linear-gradient(180deg,rgba(7,18,14,.42) 0%,rgba(7,18,14,.18) 45%,rgba(6,15,12,.68) 100%);
 }
 .login-box{
-  position:relative;z-index:1;
-  width:min(420px,100%);
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:22px;
+  position:relative;z-index:2;
+  width:min(430px,100%);
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:24px;
   padding:34px 32px 26px;
-  box-shadow:0 24px 65px rgba(12,26,22,.09);
+  box-shadow:0 32px 90px rgba(4,12,9,.46),0 1px 0 rgba(255,255,255,.8) inset;
 }
-.login-box-head{margin-bottom:22px}
-.login-box-brand{display:none;align-items:center;gap:10px;margin-bottom:18px}
-.login-box h1{font-size:24px;font-weight:800;letter-spacing:-.6px;margin:0 0 5px;color:var(--ink)}
+.login-box-head{margin-bottom:20px;text-align:center}
+.login-box-brand{
+  display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px;padding:0;
+}
+.login-box-brand .brand-text{text-align:left}
+.login-box-brand .brand-text strong{color:var(--ink);font-size:19px}
+.login-box-brand .brand-text small{color:#9a7122}
+.login-box h1{font-size:23px;font-weight:800;letter-spacing:-.55px;margin:0 0 4px;color:var(--ink)}
 .login-box .lead{font-size:12.5px;color:var(--muted);margin:0}
 .login-tabs{
-  display:flex;gap:5px;padding:4px;background:#eef1ec;border-radius:11px;margin-bottom:20px;border:1px solid #e4e8e1;
+  display:flex;gap:5px;padding:4px;background:rgba(232,237,230,.9);border-radius:11px;margin-bottom:18px;border:1px solid #dfe5dc;
 }
 .login-tabs button{
   flex:1;border:0;background:transparent;border-radius:8px;padding:9px 10px;
   font-size:12px;font-weight:650;color:var(--muted);transition:.18s;
 }
 .login-tabs button.active{
-  background:#fff;color:var(--ink);box-shadow:0 2px 7px rgba(13,29,23,.08);
+  background:#fff;color:var(--ink);box-shadow:0 2px 7px rgba(13,29,23,.09);
 }
 .pass-wrap{position:relative}
 .pass-wrap input{padding-right:42px}
@@ -178,10 +146,10 @@ button{cursor:pointer}
 .pass-toggle:hover{background:#f1f4f0;color:var(--ink)}
 .login-btn{
   width:100%;padding:12.5px;font-size:13px;border-radius:11px;margin-top:4px;
-  box-shadow:0 8px 20px rgba(14,98,76,.22);
+  box-shadow:0 8px 22px rgba(14,98,76,.26);
 }
 .finger-box{
-  margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);
+  margin-top:16px;padding-top:16px;border-top:1px dashed var(--line-strong);
   text-align:center;
 }
 .fingerprint{
@@ -190,9 +158,19 @@ button{cursor:pointer}
   color:var(--brand);display:grid;place-items:center;margin:0 auto 10px;
 }
 .login-foot{
-  text-align:center;color:#89968f;font-size:10.5px;margin-top:18px;
+  text-align:center;color:#6c7b74;font-size:10.5px;margin-top:16px;
   display:flex;align-items:center;justify-content:center;gap:6px;
 }
+.login-backdrop-tag{
+  position:relative;z-index:2;margin-top:18px;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:rgba(10,24,19,.52);
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(8px);
+  color:rgba(241,246,243,.9);font-size:11px;font-weight:600;letter-spacing:.3px;
+}
+.login-backdrop-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-light);box-shadow:0 0 8px var(--gold-light)}
 
 /* ===== APP LAYOUT ===== */
 .app{min-height:100vh;display:grid;grid-template-columns:258px 1fr}
@@ -658,16 +636,9 @@ tbody tr.clickable:hover{background:#f7f9f6}
   .cart-card{position:static}
   .crumb-sub{display:none}
 }
-@media(max-width:900px){
-  .login-screen{grid-template-columns:1fr}
-  .login-hero{min-height:240px;padding:24px 22px}
-  .login-hero-copy{margin:16px 0 0}
-  .login-hero-copy h2{font-size:26px}
-  .hero-features{display:none}
-  .login-panel{padding:20px 16px 32px}
-  .login-box{padding:24px 20px}
-}
 @media(max-width:700px){
+  .login-screen{padding:20px 14px}
+  .login-box{padding:26px 20px 22px;border-radius:20px}
   .app{display:block}
   .sidebar{position:fixed;left:-270px;top:0;bottom:0;width:258px;z-index:15;transition:left .22s ease}
   .sidebar.open{left:0}
@@ -703,8 +674,10 @@ tbody tr.clickable:hover{background:#f7f9f6}
 
 <!-- ===== LOGIN SCREEN ===== -->
 <div id="login" class="login-screen">
-  <section class="login-hero">
-    <div class="brand">
+  <img class="login-hero-img js-hero-img" alt="Interior moderno del supermercado NovaCruz">
+
+  <div class="login-box">
+    <div class="brand login-box-brand">
       <div class="brand-mark">
         <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6l2.4 7L21.4 12l-7 2.4L12 21.4l-2.4-7L2.6 12l7-2.4z" fill="currentColor"/><circle cx="12" cy="12" r="2.1" fill="#0c1a16"/></svg>
       </div>
@@ -714,78 +687,56 @@ tbody tr.clickable:hover{background:#f7f9f6}
       </div>
     </div>
 
-    <div class="login-hero-copy">
-      <div class="hero-badge"><span class="dot"></span> Punto de Venta Inteligente</div>
-      <h2>Gestión ágil y elegante para <em>NovaCruz</em></h2>
-      <p>Controla caja, inventario, vendedores y finanzas en tiempo real desde una interfaz limpia, pensada para operar con velocidad y precisión.</p>
+    <div class="login-box-head">
+      <h1>Bienvenido</h1>
+      <p class="lead">Inicia sesión para comenzar tu jornada.</p>
     </div>
 
-    <div class="hero-features">
-      <div class="hero-feat">
-        <b>Cobro en segundos</b>
-        <span>Escáner, efectivo rápido, QR, tarjeta y ticket imprimible.</span>
-      </div>
-      <div class="hero-feat">
-        <b>Stock bajo control</b>
-        <span>Alertas automáticas, márgenes reales y categorías.</span>
-      </div>
-      <div class="hero-feat">
-        <b>Acceso por roles</b>
-        <span>Panel seguro para administrador y vendedores.</span>
+    <div class="login-tabs">
+      <button id="tabAdmin" class="active" type="button" onclick="setLoginMode('admin')">Administrador</button>
+      <button id="tabSeller" type="button" onclick="setLoginMode('seller')">Vendedor</button>
+    </div>
+
+    <div class="field">
+      <label for="loginUser">Usuario</label>
+      <input id="loginUser" autocomplete="username" placeholder="Nombre de usuario" onkeydown="if(event.key==='Enter')login()">
+    </div>
+
+    <div class="field">
+      <label for="loginPass">Contraseña</label>
+      <div class="pass-wrap">
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" onkeydown="if(event.key==='Enter')login()">
+        <button type="button" class="pass-toggle" onclick="togglePass('loginPass',this)" aria-label="Mostrar contraseña" title="Mostrar u ocultar">
+          <span class="ico" data-icon="eye"></span>
+        </button>
       </div>
     </div>
 
-    <img class="login-hero-img js-hero-img" alt="Interior moderno del supermercado NovaCruz">
-  </section>
+    <button class="btn primary login-btn" type="button" onclick="login()">
+      <span class="ico" data-icon="arrowRight"></span> Ingresar al sistema
+    </button>
 
-  <section class="login-panel">
-    <div class="login-box">
-      <div class="login-box-head">
-        <h1>Bienvenido</h1>
-        <p class="lead">Inicia sesión para comenzar tu jornada en <b class="js-store-name">NovaCruz</b>.</p>
+    <div id="fingerArea" class="finger-box hidden">
+      <div class="fingerprint">
+        <span class="ico" style="width:26px;height:26px" data-icon="fingerprint"></span>
       </div>
-
-      <div class="login-tabs">
-        <button id="tabAdmin" class="active" type="button" onclick="setLoginMode('admin')">Administrador</button>
-        <button id="tabSeller" type="button" onclick="setLoginMode('seller')">Vendedor</button>
-      </div>
-
-      <div class="field">
-        <label for="loginUser">Usuario</label>
-        <input id="loginUser" autocomplete="username" placeholder="Nombre de usuario" onkeydown="if(event.key==='Enter')login()">
-      </div>
-
-      <div class="field">
-        <label for="loginPass">Contraseña</label>
-        <div class="pass-wrap">
-          <input id="loginPass" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" onkeydown="if(event.key==='Enter')login()">
-          <button type="button" class="pass-toggle" onclick="togglePass('loginPass',this)" aria-label="Mostrar contraseña" title="Mostrar u ocultar">
-            <span class="ico" data-icon="eye"></span>
-          </button>
-        </div>
-      </div>
-
-      <button class="btn primary login-btn" type="button" onclick="login()">
-        <span class="ico" data-icon="arrowRight"></span> Ingresar al sistema
-      </button>
-
-      <div id="fingerArea" class="finger-box hidden">
-        <div class="fingerprint">
-          <span class="ico" style="width:26px;height:26px" data-icon="fingerprint"></span>
-        </div>
-        <button class="btn" type="button" style="width:100%" onclick="fingerLogin()">Ingresar con huella registrada</button>
-      </div>
-
-      <div id="loginNotice" class="notice">
-        Acceso inicial de prueba: usuario <b>admin</b> · contraseña <b>admin123</b>. Puedes cambiarla luego en Configuración.
-      </div>
-
-      <div class="login-foot">
-        <span class="ico" style="width:13px;height:13px" data-icon="shield"></span>
-        <span class="js-store-name">NovaCruz</span> · Datos locales seguros en este dispositivo
-      </div>
+      <button class="btn" type="button" style="width:100%" onclick="fingerLogin()">Ingresar con huella registrada</button>
     </div>
-  </section>
+
+    <div id="loginNotice" class="notice">
+      Acceso inicial de prueba: usuario <b>admin</b> · contraseña <b>admin123</b>. Puedes cambiarla luego en Configuración.
+    </div>
+
+    <div class="login-foot">
+      <span class="ico" style="width:13px;height:13px" data-icon="shield"></span>
+      <span class="js-store-name">NovaCruz</span> · Datos locales seguros en este dispositivo
+    </div>
+  </div>
+
+  <div class="login-backdrop-tag">
+    <span class="dot"></span>
+    <span><b class="js-store-name">NovaCruz</b> · Punto de Venta Inteligente</span>
+  </div>
 </div>
 
 <!-- ===== MAIN APP ===== -->
